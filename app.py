@@ -1,26 +1,14 @@
 """
 Chiikawa Gaming Club
----------------------
-App de práctica para la Evaluación Parcial 2 de Ciberseguridad.
+Aplicación de práctica de ciberseguridad. Partió con fallas a propósito y todas están
+corregidas; el detalle está en INFORME_SEGURIDAD.md. Ejecutar solo en localhost.
 
-ADVERTENCIA: esta aplicación contiene vulnerabilidades A PROPÓSITO.
-Está pensada SOLO para ejecutarse en localhost, con fines educativos.
-NO desplegar en Internet ni en una red compartida.
+Puntos de entrada de datos:
+  /login        inyección SQL -> consulta parametrizada, validación, hash y bloqueo por intentos
+  /muro         XSS almacenado -> salida escapada, largo máximo y token CSRF
+  /unirse-club  CSRF -> token y lista blanca de clubes
 
-Puntos de entrada de datos (3), cada uno con una falla distinta:
-  1. /login            -> SQL Injection (consulta armada con f-string)
-  2. /muro              -> XSS almacenado (mensajes del muro, sin escapar)
-  3. /unirse-club        -> CSRF (cambia el club del jugador, sin token, solo con la cookie de sesión)
-
-Además, la autenticación NO tiene segundo factor (falta IL 2.3 / MFA).
-
-ESTADO ACTUAL: todas las fallas anteriores fueron corregidas (ver INFORME_SEGURIDAD.md):
-  1. /login          -> consulta parametrizada + validación de formato + contraseñas con hash
-                        + bloqueo temporal por intentos fallidos
-  2. /muro           -> salida escapada (XSS) + validación de largo/caracteres + token CSRF
-  3. /unirse-club    -> token CSRF + lista blanca de clubes
-  +  MFA (TOTP, RFC 6238) obligatorio después de la contraseña
-  +  cabeceras de seguridad (CSP con nonce, X-Frame-Options, etc.), cookies endurecidas
+Después de la contraseña se pide un segundo factor (TOTP, RFC 6238).
 """
 
 from flask import Flask, request, redirect, url_for, session, g, abort
