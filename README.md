@@ -13,6 +13,7 @@ vulnerabilidades intencionales** (SQL Injection, XSS almacenado, CSRF y ausencia
 
 ## Contenido
 
+- [Capturas](#capturas)
 - [Resumen de seguridad](#resumen-de-seguridad)
 - [Requisitos](#requisitos)
 - [Instalación y ejecución](#instalación-y-ejecución)
@@ -26,6 +27,20 @@ vulnerabilidades intencionales** (SQL Injection, XSS almacenado, CSRF y ausencia
 - [Otras medidas de seguridad](#otras-medidas-de-seguridad)
 - [Variables de entorno](#variables-de-entorno)
 - [Limitaciones conocidas](#limitaciones-conocidas)
+
+---
+
+## Capturas
+
+| Inicio | Juego de parejas |
+|---|---|
+| ![Página de inicio del club](capturas/inicio.webp) | ![Juego de encontrar parejas](capturas/juego.webp) |
+
+| Segundo factor | Muro |
+|---|---|
+| ![Pantalla que pide el código de 6 dígitos](capturas/segundo-factor.webp) | ![Muro con mensajes de los clubes](capturas/muro.webp) |
+
+En el muro, el mensaje con `<script>` aparece como texto y no se ejecuta: es la corrección del XSS.
 
 ---
 
@@ -91,6 +106,7 @@ ChiikawaGamingClub/
 ├── pentest/
 │   ├── run_pentest.py        # 3 pruebas de penetración con navegador real (Playwright)
 │   └── evidencia_pentest.txt # Salida de las pruebas: antes y después de las correcciones
+├── capturas/                 # Imágenes de este README
 ├── INFORME_SEGURIDAD.md      # Informe: análisis, correcciones, MFA, pentest, limitaciones
 └── README.md
 ```
